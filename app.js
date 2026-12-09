@@ -11,7 +11,10 @@ const gradeFour = [
   {id:"arrow-bamboo",theme:"箭竹筍與山林",photo:"雙寶在晨霧竹林觀察箭竹筍尖",title:"落葉底下，藏著什麼筍？",count:12,pages:"53–54",summary:"跟金山採筍人找箭竹筍，比較茭白筍，再把找筍、去殼、上桌排成順序。",teaching:"第 2–4 頁看竹林、比較作物，第 5–7 頁讀家戶與市場故事，第 8–12 頁看採筍時令、保育與料理。"},
   {id:"shimen-tea",theme:"石門茶與地方產業",photo:"雙寶在石門海岸茶園觀察嫩茶葉",title:"石門的茶，怎麼又香了起來？",count:14,pages:"55–56",summary:"從石門茶園與老茶廠調查讀地方故事，再看一片茶葉怎麼做成紅茶。",teaching:"第 2–5 頁讀茶園、老茶廠與許顏橋，第 6–9 頁讀茶農返鄉與傳承，第 10–14 頁排製茶圖、比較茶葉和茶湯。"}
 ];
-const unitsByGrade = {3:gradeThree,4:gradeFour};
+const gradeFive = [
+  {id:"fish-road",theme:"魚路古道與漁村文史",photo:"雙寶在古道旁觀察挑魚人",title:"一擔魚，怎麼從金山走到臺北？",count:12,pages:"19–20、57–60",summary:"從金山海邊跟著挑魚人翻山，找出魚路古道上的休息站，再看看鮮魚怎麼一路送進市場。",teaching:"先看金山漁村和魚貨的照片，再用路線圖找出古道、山口與聚落。最後請學生依照地形和魚貨保鮮的需要，說明挑魚人一路上會遇到的難題。"}
+];
+const unitsByGrade = {3:gradeThree,4:gradeFour,5:gradeFive};
 const lessonsById = new Map(
   Object.entries(unitsByGrade).flatMap(([grade,units]) =>
     units.map(unit => [unit.id,{...unit,grade:Number(grade)}])
@@ -69,7 +72,7 @@ function showGrade(grade) {
     content.append(message);
     return;
   }
-  content.innerHTML = `<div class="cards${units.length === 4 ? " cards--four" : ""}">${units.map(unit => `
+  content.innerHTML = `<div class="cards${units.length === 4 ? " cards--four" : units.length === 1 ? " cards--single" : ""}">${units.map(unit => `
     <article class="card">
       <img class="thumb" src="${unit.id}-cover.webp" alt="${unit.photo}" width="800" height="520" decoding="async">
       <div class="card-copy">

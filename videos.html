@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f3e8">
+<meta name="description" content="中角國小選錄的金山文史與食農影片，依主題選影片，搭配各年級課程使用。">
+<title>中角影音區｜從中角出發</title>
+<link rel="stylesheet" href="style.css?v=media">
+<script defer src="videos.js?v=media"></script>
+</head>
+<body>
+<header class="top">
+  <div class="site-width top-inner">
+    <a class="brand" href="index.html" aria-label="中角國小，回首頁">
+      <span class="brand-mark" aria-hidden="true">中<br>角</span>
+      <span><strong>中角國小</strong><small>金山文史與食農課程</small></span>
+    </a>
+    <nav aria-label="教材入口">
+      <a href="index.html#library">找課程</a>
+      <a href="index.html#overview">課程總表</a>
+      <a href="videos.html" aria-current="page">影音區</a>
+      <a class="nav-book" href="book.pdf" target="_blank" rel="noopener">閱讀課本 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="media-hero" aria-labelledby="media-title">
+    <div class="site-width media-hero-inner">
+      <div class="media-intro">
+        <h1 id="media-title">中角影音區</h1>
+        <p class="media-tagline">跟著雙寶，走進金山的山、海與田。</p>
+        <p>選一個主題，挑一部影片。開播前，先把卡片上的問題交給孩子，請他們在畫面裡找線索。</p>
+        <a class="primary" href="#video-library">選主題 <span aria-hidden="true">↓</span></a>
+      </div>
+      <img src="video-hero.webp" alt="雙寶站在北海岸的草坡上，一個拍下海岸，一個把看到的景色畫進筆記本" width="1050" height="700" fetchpriority="high">
+    </div>
+  </section>
+
+  <section class="site-width media-library" id="video-library" aria-labelledby="video-library-title">
+    <div class="media-heading">
+      <h2 id="video-library-title">依主題找影片</h2>
+      <p id="video-count" role="status"></p>
+    </div>
+    <div class="media-filters" id="video-filters" role="group" aria-label="影片主題"></div>
+    <noscript><p>啟用 JavaScript 後即可選擇主題與影片。</p></noscript>
+    <div class="media-grid" id="video-list"></div>
+    <p class="media-note">卡片使用課程配圖。影片會在新分頁開啟 YouTube 原頻道。</p>
+  </section>
+</main>
+<template id="video-card">
+  <article class="media-card">
+    <img class="media-photo" src="" alt="" width="640" height="360" loading="lazy" decoding="async">
+    <div class="media-card-copy">
+      <p class="media-chip"></p>
+      <h3></h3>
+      <p class="media-source"></p>
+      <p class="media-use"></p>
+      <p class="media-question"><strong>帶著問題看</strong><span></span></p>
+      <div class="media-actions">
+        <a class="media-watch" target="_blank" rel="noopener noreferrer">看影片 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </article>
+</template>
+<footer class="site-footer"><div class="site-width footer-inner"><span>新北市金山區中角國小</span><a href="credits.html">教材與照片來源</a></div></footer>
+</body>
+</html>

@@ -18,7 +18,49 @@ const gradeFive = [
   {id:"fish-market",theme:"漁港、市場與食魚",photo:"雙寶拿著菜籃，在金山市場看魚攤",title:"魚上岸以後，誰把牠帶回家？",count:10,pages:"67–68、73–74",summary:"從磺港的碼頭走到金山市場，辨認鮮魚、魚乾和魚丸，練習問攤主一個關於食材的問題。",teaching:"第 2–6 頁讀卸魚、保冷和乾貨加工，第 7–9 頁看市場與魚丸攤，第 10 頁畫出一尾魚的來路。"},
   {id:"stoneflower-jelly",theme:"海女、石花菜與食農",photo:"雙寶在貢寮漁村和長輩一起曬石花菜",title:"紫紅色的海藻，怎麼變成石花凍？",count:11,pages:"77–78",summary:"看貢寮海女怎麼讀潮水、漁家怎麼洗曬，再追北臺灣石花菜外銷與放涼成凍的故事。",teaching:"第 2–5 頁讀照片、地名和外銷史料，第 6–9 頁看洗曬、煮濾與凝固，第 10–11 頁用一張照片說回海邊的故事。"}
 ];
-const unitsByGrade = {3:gradeThree,4:gradeFour,5:gradeFive};
+const gradeSix = [
+  {
+    "id": "hot-springs",
+    "title": "金山的熱水，從哪裡來？",
+    "theme": "溫泉巡禮",
+    "photo": "雙寶走訪金山溫泉",
+    "count": 11,
+    "pages": "27–30",
+    "summary": "從地下熱水讀到金山人的泡湯生活。",
+    "teaching": "先看泉水照片，再帶著問題去巡禮。"
+  },
+  {
+    "id": "jinshan-names",
+    "title": "從金包里社到今天的金山",
+    "theme": "金山地名與地方史",
+    "photo": "雙寶探索金山地方史",
+    "count": 11,
+    "pages": "5–8、63–64",
+    "summary": "從古契、舊地圖和街景找地名留下的線索。",
+    "teaching": "觀察史料裡的字，再對照今天的金山。"
+  },
+  {
+    "id": "seasons",
+    "title": "金山的一年，什麼時候吃什麼？",
+    "theme": "四季食農",
+    "photo": "雙寶在市場挑食材",
+    "count": 11,
+    "pages": "79–80",
+    "summary": "從八種食材的月份表，替一桌金山菜挑食材。",
+    "teaching": "比較種植、收成與漁季，再試排六月餐桌。"
+  },
+  {
+    "id": "graduation-feast",
+    "title": "中角宴：把金山端上桌",
+    "theme": "畢業餐會",
+    "photo": "雙寶端上畢業餐會的料理",
+    "count": 13,
+    "pages": "41–44、51–52、77–80",
+    "summary": "替一道菜寫故事卡，練習向來賓介紹金山。",
+    "teaching": "兩節各40分鐘。第一節讀地方故事與換菜情境，第二節寫菜卡、分配份量並彩排。"
+  }
+];
+const unitsByGrade = {3:gradeThree,4:gradeFour,5:gradeFive,6:gradeSix};
 const lessonsById = new Map(
   Object.entries(unitsByGrade).flatMap(([grade,units]) =>
     units.map(unit => [unit.id,{...unit,grade:Number(grade)}])

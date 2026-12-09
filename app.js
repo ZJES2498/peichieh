@@ -23,6 +23,8 @@ const main = byId("main");
 const topBar = document.querySelector(".top");
 const viewer = byId("viewer");
 const slide = byId("slide");
+const stage = byId("stage");
+const zoom = byId("zoom");
 const full = byId("fullscreen");
 let state = null;
 
@@ -71,8 +73,19 @@ function renderSlide() {
   byId("counter").value = `${page} / ${unit.count}`;
   byId("previous").disabled = page === 1;
   byId("next").disabled = page === unit.count;
+  stage.scrollTop = stage.scrollLeft = 0;
   if(page < unit.count) new Image().src = frame(unit.id,page+1);
 }
+
+function setZoom(active) {
+  zoom.setAttribute("aria-pressed", String(active));
+  if(active) stage.setAttribute("tabindex", "0");
+  else stage.removeAttribute("tabindex");
+  viewer.toggleAttribute("data-zoomed", active);
+  byId("zoom-help").hidden = !active;
+  stage.scrollTop = stage.scrollLeft = 0;
+}
+
 function route() {
   const hash = location.hash;
   const lesson = /^#lesson\/([\w-]+)\/(\d+)$/.exec(hash);
@@ -87,6 +100,7 @@ function route() {
   const wasTeaching = Boolean(state);
   state = null;
   if(wasTeaching && document.fullscreenElement === viewer) document.exitFullscreen().catch(()=>{});
+  if(wasTeaching) setZoom(false);
   viewer.hidden = true;
   main.hidden = topBar.hidden = false;
   const grade = /^#grade-([1-6])$/.exec(hash);
@@ -105,6 +119,7 @@ function move(delta) {
 }
 byId("previous").addEventListener("click",()=>move(-1));
 byId("next").addEventListener("click",()=>move(1));
+zoom.addEventListener("click",()=>setZoom(zoom.getAttribute("aria-pressed") !== "true"));
 full.hidden = !document.fullscreenEnabled;
 full.addEventListener("click", async ()=>{
   try{
@@ -116,7 +131,7 @@ full.addEventListener("click", async ()=>{
 });
 document.addEventListener("fullscreenchange",()=>{full.textContent=document.fullscreenElement?"離開全螢幕":"全螢幕";});
 document.addEventListener("keydown",e=>{
-  if(!state || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+  if(!state || e.target === stage || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
   if(e.key==="ArrowLeft" || e.key==="PageUp"){e.preventDefault();move(-1);}
   if(e.key==="ArrowRight" || e.key==="PageDown" || (e.code==="Space" && !/BUTTON|A/.test(e.target.tagName))){e.preventDefault();move(1);}
 });

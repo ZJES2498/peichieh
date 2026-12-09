@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="中角國小金山文史與食農課程。依年級找教材，一鍵進入課堂投影。">
 <title>從中角出發｜中角國小教師上課入口</title>
-<link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=mobile">
+<script defer src="app.js?v=mobile"></script>
 </head>
 <body>
 <header class="top">
@@ -39,8 +39,16 @@
 <footer class="site-footer"><span>中角國小</span><a href="credits.html">教材與照片來源</a></footer>
 </main>
 <section id="viewer" class="viewer" hidden aria-label="上課投影">
-  <header><a href="#grade-3" id="back">← 回單元</a><h1 id="viewer-title"></h1><button type="button" id="fullscreen">全螢幕</button></header>
-  <div class="stage"><img id="slide" alt=""></div>
+  <header>
+    <a href="#grade-3" id="back">← 回單元</a>
+    <h1 id="viewer-title"></h1>
+    <div class="viewer-tools">
+      <button type="button" id="zoom" aria-pressed="false" aria-controls="stage">放大</button>
+      <button type="button" id="fullscreen">全螢幕</button>
+    </div>
+  </header>
+  <div class="stage" id="stage" role="region" aria-label="投影片"><img id="slide" width="1280" height="720" alt=""></div>
+  <p id="zoom-help" class="viewer-help" hidden>滑動看細節，再按「放大」回到整張。</p>
   <footer><button type="button" id="previous">← 上一頁</button><output aria-live="polite" id="counter"></output><button type="button" id="next">下一頁 →</button></footer>
 </section>
 </body>

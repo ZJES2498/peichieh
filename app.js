@@ -60,7 +60,7 @@ const gradeSix = [
     "teaching": "兩節各40分鐘。第一節讀地方故事與換菜情境，第二節寫菜卡、分配份量並彩排。"
   }
 ];
-const unitsByGrade = {3:gradeThree,4:gradeFour,5:gradeFive,6:gradeSix};
+const unitsByGrade = {1:[{"id": "grade1-crops", "title": "認識學校種的作物", "theme": "校園食農", "photo": "認識學校種的作物注音簡報封面", "count": 10, "summary": "看地瓜、稻米和茭白筍的照片，用眼睛找出校園作物的特徵。", "pages": "1–2、33–40、47–52", "teaching": "逐頁提問收在 PowerPoint 的教師備註中。", "download": true}, {"id": "school-walk", "title": "阿公阿嬤的上學路", "theme": "中角文史", "photo": "阿公阿嬤的上學路注音簡報封面", "count": 9, "summary": "從校門走到水尾，用老照片和放大圖找上學路的線索。", "pages": "65–66", "teaching": "逐頁提問收在 PowerPoint 的教師備註中。", "download": true}],2:[{"id": "new-grade2-water", "title": "水尾的水往哪裡走？", "theme": "金山文史", "photo": "水尾的水往哪裡走？注音簡報封面", "count": 8, "summary": "用手指跟著兩條溪走到出海口，再從老照片看水邊的生活。", "pages": "7–8、67–68", "teaching": "逐頁提問收在 PowerPoint 的教師備註中。", "download": true}, {"id": "new-grade2-rice", "title": "一碗飯從哪裡來？", "theme": "彩田食農", "photo": "一碗飯從哪裡來？注音簡報封面", "count": 8, "summary": "觀察清泉水田和白鶴，再看稻穀如何變成餐桌上的飯。", "pages": "49–52", "teaching": "逐頁提問收在 PowerPoint 的教師備註中。", "download": true}],3:gradeThree,4:gradeFour,5:gradeFive,6:gradeSix};
 const lessonsById = new Map(
   Object.entries(unitsByGrade).flatMap(([grade,units]) =>
     units.map(unit => [unit.id,{...unit,grade:Number(grade)}])
@@ -126,7 +126,7 @@ function showGrade(grade) {
         <h3>${unit.title}</h3><p>${unit.summary}</p>
         <p class="meta">${unit.count} 張投影片｜課本 ${unit.pages} 頁</p>
         <div class="actions"><a class="lesson-link" href="#lesson/${unit.id}/1">開始上課 <span aria-hidden="true">→</span></a></div>
-        <details><summary>教師備課</summary><p>${unit.teaching}</p></details>
+        <details><summary>教師備課</summary><p>${unit.teaching}</p>${unit.download ? `<p><a href="${unit.id}.pdf">開啟 PDF</a> · <a href="${unit.id}.pptx" download>下載 PowerPoint</a></p>` : ""}</details>
       </div>
     </article>`).join("")}</div>`;
 }

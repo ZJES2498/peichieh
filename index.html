@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="中角國小金山文史與食農課程。依年級找教材，一鍵進入課堂投影。">
+<title>從中角出發｜中角國小教師上課入口</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#">中角國小<span>教師上課入口</span></a>
+  <nav aria-label="教材入口"><a href="#overview">課程總表</a><a class="nav-book" href="book.pdf" target="_blank" rel="noopener">閱讀課本 ↗</a></nav>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">金山文史與食農課程</p>
+    <h1>從中角<br>出發</h1>
+    <p class="intro">從校門、田裡和海邊，<br>讀懂金山的生活故事。</p>
+    <a class="primary" href="#grade-3">查看三年級教材 <span aria-hidden="true">↓</span></a>
+  </div>
+  <figure><img src="hero.jpg" alt="《從中角出發》的中角海岸與手繪雙寶" width="1000" height="580"><figcaption>中角灣</figcaption></figure>
+</section>
+<section class="library" aria-labelledby="library-title">
+  <h2 id="library-title">依年級找課程</h2>
+  <nav id="grades" class="grades" aria-label="選擇年級"></nav>
+  <div id="lessons"></div>
+</section>
+<section id="overview" class="overview" aria-labelledby="overview-title">
+  <div class="overview-heading">
+    <p class="eyebrow">中角國小校訂課程</p>
+    <h2 id="overview-title">一至六年級<br>課程總表</h2>
+    <a href="book.pdf" target="_blank" rel="noopener">開啟《從中角出發》 ↗</a>
+  </div>
+  <div id="roadmap"></div>
+</section>
+<footer class="site-footer"><span>中角國小</span><a href="credits.html">教材與照片來源</a></footer>
+</main>
+<section id="viewer" class="viewer" hidden aria-label="上課投影">
+  <header><a href="#grade-3" id="back">← 回單元</a><h1 id="viewer-title"></h1><button type="button" id="fullscreen">全螢幕</button></header>
+  <div class="stage"><img id="slide" alt=""></div>
+  <footer><button type="button" id="previous">← 上一頁</button><output aria-live="polite" id="counter"></output><button type="button" id="next">下一頁 →</button></footer>
+</section>
+</body>
+</html>

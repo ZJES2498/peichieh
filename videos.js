@@ -38,13 +38,13 @@ const videos = [
   {
     id: "D4q1E0OsSi8", topic: "coast", thumbnail: "video-lion.webp",
     title: "獅頭山步道與燭臺雙嶼", source: "雄哥騎旅 Rafael Lee", grade: "五年級",
-    unit: "獅頭山走讀",
+    unit: "獅頭山走讀", route: "#lesson/lion-head/1",
     question: "走到海岬上，你在海面看到哪兩塊岩石？從哪個位置最容易看出它們的形狀？"
   },
   {
     id: "erffz-t86Xo", topic: "fishing", thumbnail: "video-fire.webp",
     title: "磺港的蹦火仔漁船", source: "小公視《下課花路米》", grade: "五年級",
-    unit: "磺港與蹦火仔",
+    unit: "磺港與蹦火仔", route: "#lesson/fire-fishing/1",
     question: "看船上的人怎麼分工。哪個動作最需要兩個人配合？"
   },
   {
@@ -106,7 +106,7 @@ function makeCard(video) {
   if (video.route) {
     const lesson = document.createElement("a");
     lesson.className = "media-lesson";
-    lesson.href = "index.html?v=media" + video.route;
+    lesson.href = "index.html?v=grade5" + video.route;
     lesson.textContent = "開啟教材";
     lesson.setAttribute("aria-label", "開啟" + video.unit + "教材");
     card.querySelector(".media-actions").append(lesson);

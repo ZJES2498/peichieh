@@ -1,9 +1,9 @@
 "use strict";
 
 const units = [
-  {id:"qingquan",title:"清泉里的人怎麼用水？",count:17,pages:"15–16、47–50",summary:"從芑豐居的半月池，走到清水濕地和茭白筍田。",teaching:"第 1–5 頁讀古厝與地方史，第 6–9 頁讀水圳和小白鶴，第 10–15 頁觀察茭白筍，第 16–17 頁到田邊找線索並回班分享。"},
-  {id:"old-street",title:"以前的人為什麼到老街？",count:14,pages:"5–6、9–14、73–74",summary:"從金包里的名字出發，看街屋、慈護宮、金聲橋與市場。",teaching:"第 1–4 頁讀地名和新舊街景，第 5–10 頁讀街屋、廟口與橋，第 11–14 頁認識市場並整理走讀線索。"},
-  {id:"sweet-potato",title:"土裡的地瓜，怎麼長成金山紅心？",count:13,pages:"33–40",summary:"猜三種地瓜切面，從一段藤追到一籃地瓜。",teaching:"第 1–4 頁猜品種、認塊根，第 5–9 頁讀田壟、生長與地方種植史，第 10–13 頁用照片比大小、分類並口頭整理。"}
+  {id:"qingquan",theme:"水圳與茭白筍",photo:"芑豐居古厝與池塘",title:"清泉里的人怎麼用水？",count:17,pages:"15–16、47–50",summary:"從芑豐居的半月池，走到清水濕地和茭白筍田。",teaching:"第 1–5 頁讀古厝與地方史，第 6–9 頁讀水圳和小白鶴，第 10–15 頁觀察茭白筍，第 16–17 頁到田邊找線索並回班分享。"},
+  {id:"old-street",theme:"金包里文史",photo:"金山第一公有零售市場老照片",title:"以前的人為什麼到老街？",count:14,pages:"5–6、9–14、73–74",summary:"從金包里的名字出發，看街屋、慈護宮、金聲橋與市場。",teaching:"第 1–4 頁讀地名和新舊街景，第 5–10 頁讀街屋、廟口與橋，第 11–14 頁認識市場並整理走讀線索。"},
+  {id:"sweet-potato",theme:"金山食農",photo:"田裡採收的紅皮地瓜",title:"土裡的地瓜，怎麼長成金山紅心？",count:13,pages:"33–40",summary:"猜三種地瓜切面，從一段藤追到一籃地瓜。",teaching:"第 1–4 頁猜品種、認塊根，第 5–9 頁讀田壟、生長與地方種植史，第 10–13 頁用照片比大小、分類並口頭整理。"}
 ];
 const grades = ["一","二","三","四","五","六"];
 const topics = [
@@ -34,9 +34,12 @@ grades.forEach((grade,index) => {
   link.textContent = `${grade}年級`;
   nav.append(link);
   const row = document.createElement("p");
-  const label = document.createElement("strong");
+  const label = document.createElement("a");
+  label.href = link.href;
   label.textContent = `${grade}年級`;
-  row.append(label, topics[index]);
+  const topic = document.createElement("span");
+  topic.textContent = topics[index];
+  row.append(label, topic);
   byId("roadmap").append(row);
 });
 
@@ -55,11 +58,12 @@ function showGrade(grade) {
   }
   content.innerHTML = `<div class="cards">${units.map(unit => `
     <article class="card">
-      <img class="thumb" src="${frame(unit.id,1)}" alt="" width="1280" height="720">
+      <img class="thumb" src="${unit.id}-cover.webp" alt="${unit.photo}" width="800" height="520" decoding="async">
       <div class="card-copy">
+        <p class="card-theme">${unit.theme}</p>
         <h3>${unit.title}</h3><p>${unit.summary}</p>
         <p class="meta">${unit.count} 張投影片｜課本 ${unit.pages} 頁</p>
-        <div class="actions"><a class="primary" href="#lesson/${unit.id}/1">開始上課 <span aria-hidden="true">→</span></a></div>
+        <div class="actions"><a class="lesson-link" href="#lesson/${unit.id}/1">開始上課 <span aria-hidden="true">→</span></a></div>
         <details><summary>教師備課</summary><p>${unit.teaching}</p></details>
       </div>
     </article>`).join("")}</div>`;
@@ -134,6 +138,11 @@ document.addEventListener("keydown",e=>{
   if(!state || e.target === stage || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
   if(e.key==="ArrowLeft" || e.key==="PageUp"){e.preventDefault();move(-1);}
   if(e.key==="ArrowRight" || e.key==="PageDown" || (e.code==="Space" && !/BUTTON|A/.test(e.target.tagName))){e.preventDefault();move(1);}
+});
+document.querySelectorAll('a[href="#grade-3"]').forEach(link => {
+  link.addEventListener("click", () => {
+    if(location.hash === "#grade-3") byId("library-title").scrollIntoView({block:"start"});
+  });
 });
 addEventListener("hashchange",route);
 route();

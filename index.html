@@ -3,40 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f3e8">
 <meta name="description" content="中角國小金山文史與食農課程。依年級找教材，一鍵進入課堂投影。">
 <title>從中角出發｜中角國小教師上課入口</title>
-<link rel="stylesheet" href="style.css?v=mobile">
-<script defer src="app.js?v=mobile"></script>
+<link rel="stylesheet" href="style.css?v=field-guide">
+<script defer src="app.js?v=field-guide"></script>
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="#">中角國小<span>教師上課入口</span></a>
-  <nav aria-label="教材入口"><a href="#overview">課程總表</a><a class="nav-book" href="book.pdf" target="_blank" rel="noopener">閱讀課本 ↗</a></nav>
+<header class="top" id="top">
+  <div class="site-width top-inner">
+    <a class="brand" href="#" aria-label="中角國小，回首頁">
+      <span class="brand-mark" aria-hidden="true">中<br>角</span>
+      <span><strong>中角國小</strong><small>金山文史與食農課程</small></span>
+    </a>
+    <nav aria-label="教材入口">
+      <a href="#grade-3">找課程</a>
+      <a href="#overview">課程總表</a>
+      <a class="nav-book" href="book.pdf" target="_blank" rel="noopener">閱讀課本 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
 </header>
 <main id="main">
-<section class="hero">
-  <div class="hero-text">
-    <p class="eyebrow">金山文史與食農課程</p>
-    <h1>從中角<br>出發</h1>
-    <p class="intro">從校門、田裡和海邊，<br>讀懂金山的生活故事。</p>
-    <a class="primary" href="#grade-3">查看三年級教材 <span aria-hidden="true">↓</span></a>
-  </div>
-  <figure><img src="hero.jpg" alt="《從中角出發》的中角海岸與手繪雙寶" width="1000" height="580"><figcaption>中角灣</figcaption></figure>
-</section>
-<section class="library" aria-labelledby="library-title">
-  <h2 id="library-title">依年級找課程</h2>
-  <nav id="grades" class="grades" aria-label="選擇年級"></nav>
-  <div id="lessons"></div>
-</section>
-<section id="overview" class="overview" aria-labelledby="overview-title">
-  <div class="overview-heading">
-    <p class="eyebrow">中角國小校訂課程</p>
-    <h2 id="overview-title">一至六年級<br>課程總表</h2>
-    <a href="book.pdf" target="_blank" rel="noopener">開啟《從中角出發》 ↗</a>
-  </div>
-  <div id="roadmap"></div>
-</section>
-<footer class="site-footer"><span>中角國小</span><a href="credits.html">教材與照片來源</a></footer>
+  <section class="hero" aria-labelledby="book-title">
+    <div class="site-width hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">中角國小教師上課入口</p>
+        <h1 id="book-title"><img src="book-title.webp" width="905" height="192" alt="從中角出發"></h1>
+        <p class="hero-subtitle">走讀金山的山海、老故事與餐桌</p>
+        <p class="intro">從中角國小的校門出發，找溪水入海的地方，沿著挑魚人的腳步翻過山，再走進田裡，看看一顆地瓜怎麼長大。</p>
+        <a class="primary" href="#grade-3">選年級，開始上課 <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-art">
+        <img src="cover-coast.webp" alt="中角灣的山與海，雙寶拿著地圖沿海岸出發" width="1320" height="1176" fetchpriority="high">
+        <figcaption><span aria-hidden="true"></span>金山 · 中角灣</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="library site-width" aria-labelledby="library-title" id="library">
+    <div class="section-head">
+      <h2 id="library-title">依年級找課程</h2>
+      <p>選擇年級，再點「開始上課」開啟投影。</p>
+    </div>
+    <nav id="grades" class="grades" aria-label="選擇年級"></nav>
+    <div id="lessons"></div>
+  </section>
+  <section class="publishing" aria-labelledby="reader-title">
+    <div class="site-width publishing-inner">
+      <div class="book-visual">
+        <a href="book.pdf" target="_blank" rel="noopener" aria-label="閱讀課本《從中角出發》">
+          <img src="book-cover.webp" alt="《從中角出發》課本封面" width="592" height="856" loading="lazy">
+        </a>
+      </div>
+      <div class="book-copy">
+        <p class="eyebrow">完整課本</p>
+        <h2 id="reader-title">從中角出發</h2>
+        <p>跟著卷首地圖走過山、田和海，從金包里老街、魚路古道，一路讀到六年級的畢業中角宴。</p>
+        <a class="primary" href="book.pdf" target="_blank" rel="noopener">閱讀《從中角出發》 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+  <section id="overview" class="overview site-width" aria-labelledby="overview-title">
+    <div class="section-head"><h2 id="overview-title">一至六年級課程總表</h2></div>
+    <div id="roadmap" class="roadmap"></div>
+  </section>
+  <footer class="site-footer"><div class="site-width footer-inner"><span>新北市金山區中角國小</span><a href="credits.html">教材與照片來源</a></div></footer>
 </main>
 <section id="viewer" class="viewer" hidden aria-label="上課投影">
   <header>

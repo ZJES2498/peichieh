@@ -91,6 +91,7 @@ h2 { margin: 0; font: 780 clamp(1.7rem, 3.2vw, 2.75rem)/1.24 var(--serif); lette
 .grades a:hover { background: #eee2ca; }
 .grades [aria-current], .grades [aria-current]:hover { background: var(--deep); color: var(--cream); border-color: var(--deep); border-bottom-color: #bd9c65; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.2vw, 1.75rem); }
+.cards--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .card, .placeholder { border: 1px solid #d9cdb7; border-radius: 5px; background: var(--cream); }
 .card {
   overflow: hidden; box-shadow: 0 9px 22px #574b3614;
@@ -98,6 +99,7 @@ h2 { margin: 0; font: 780 clamp(1.7rem, 3.2vw, 2.75rem)/1.24 var(--serif); lette
 }
 .card:hover { border-color: #bfae90; box-shadow: 0 12px 25px #574b3620; }
 .thumb { display: block; width: 100%; height: auto; object-fit: cover; aspect-ratio: 800 / 520; }
+.cards--four .thumb { aspect-ratio: 16 / 9; }
 .card-copy { padding: 1rem clamp(1rem, 2vw, 1.45rem) 1.15rem; }
 .card p { margin: .4rem 0; }
 .card .card-theme { margin: 0 0 .38rem; color: var(--rust); font-size: .83rem; font-weight: 750; letter-spacing: .13em; }
@@ -176,7 +178,7 @@ h2 { margin: 0; font: 780 clamp(1.7rem, 3.2vw, 2.75rem)/1.24 var(--serif); lette
   .hero-art img { width: min(100%, 520px); margin-inline: auto; }
   .intro { margin: .68rem 0 1rem; }
   .grades { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .cards { grid-template-columns: minmax(0, 1fr); gap: 1.15rem; }
+  .cards, .cards--four { grid-template-columns: minmax(0, 1fr); gap: 1.15rem; }
   .card-copy { padding-inline: 1.05rem; }
   .card h3 { min-height: 0; font-size: 1.38rem; }
   .publishing-inner { gap: 1.05rem; }

@@ -1,10 +1,22 @@
 "use strict";
 
-const units = [
+const gradeThree = [
   {id:"qingquan",theme:"水圳與茭白筍",photo:"芑豐居古厝與池塘",title:"清泉里的人怎麼用水？",count:17,pages:"15–16、47–50",summary:"從芑豐居的半月池，走到清水濕地和茭白筍田。",teaching:"第 1–5 頁讀古厝與地方史，第 6–9 頁讀水圳和小白鶴，第 10–15 頁觀察茭白筍，第 16–17 頁到田邊找線索並回班分享。"},
   {id:"old-street",theme:"金包里文史",photo:"金山第一公有零售市場老照片",title:"以前的人為什麼到老街？",count:14,pages:"5–6、9–14、73–74",summary:"從金包里的名字出發，看街屋、慈護宮、金聲橋與市場。",teaching:"第 1–4 頁讀地名和新舊街景，第 5–10 頁讀街屋、廟口與橋，第 11–14 頁認識市場並整理走讀線索。"},
   {id:"sweet-potato",theme:"金山食農",photo:"田裡採收的紅皮地瓜",title:"土裡的地瓜，怎麼長成金山紅心？",count:13,pages:"33–40",summary:"猜三種地瓜切面，從一段藤追到一籃地瓜。",teaching:"第 1–4 頁猜品種、認塊根，第 5–9 頁讀田壟、生長與地方種植史，第 10–13 頁用照片比大小、分類並口頭整理。"}
 ];
+const gradeFour = [
+  {id:"jumpstone",theme:"跳石走讀與食農",photo:"雙寶在跳石海岸觀察礫石",title:"走到跳石",count:17,pages:"31–32、37–46",summary:"從漲退潮讀地名，比較地瓜與芋頭，再追一顆芋頭怎麼賣到沖繩。",teaching:"第 2–6 頁讀潮汐與海岸，第 7–9 頁比較地瓜與芋頭並分級裝箱，第 10–17 頁讀芋頭栽培、外銷與復耕。"},
+  {id:"bayan",theme:"八煙水圳與梯田",photo:"八煙山坡上的水梯田",title:"八煙的水，怎麼一層一層走進田裡？",count:16,pages:"69–70",summary:"跟著山泉走過石砌浮圳，從紀錄照片看八煙的稻田怎麼復耕。",teaching:"第 1–9 頁從照片找石牆、追水路，第 10–16 頁讀復耕、插秧與聚落的變化。"},
+  {id:"arrow-bamboo",theme:"箭竹筍與山林",photo:"雙寶在晨霧竹林觀察箭竹筍尖",title:"落葉底下，藏著什麼筍？",count:12,pages:"53–54",summary:"跟金山採筍人找箭竹筍，比較茭白筍，再把找筍、去殼、上桌排成順序。",teaching:"第 2–4 頁看竹林、比較作物，第 5–7 頁讀家戶與市場故事，第 8–12 頁看採筍時令、保育與料理。"},
+  {id:"shimen-tea",theme:"石門茶與地方產業",photo:"雙寶在石門海岸茶園觀察嫩茶葉",title:"石門的茶，怎麼又香了起來？",count:14,pages:"55–56",summary:"從石門茶園與老茶廠調查讀地方故事，再看一片茶葉怎麼做成紅茶。",teaching:"第 2–5 頁讀茶園、老茶廠與許顏橋，第 6–9 頁讀茶農返鄉與傳承，第 10–14 頁排製茶圖、比較茶葉和茶湯。"}
+];
+const unitsByGrade = {3:gradeThree,4:gradeFour};
+const lessonsById = new Map(
+  Object.entries(unitsByGrade).flatMap(([grade,units]) =>
+    units.map(unit => [unit.id,{...unit,grade:Number(grade)}])
+  )
+);
 const grades = ["一","二","三","四","五","六"];
 const topics = [
   "中角校園與上學故事、親手挖地瓜",
@@ -48,7 +60,8 @@ function showGrade(grade) {
     if(i+1 === grade) link.setAttribute("aria-current","true");
     else link.removeAttribute("aria-current");
   }
-  if(grade !== 3) {
+  const units = unitsByGrade[grade];
+  if(!units) {
     content.replaceChildren();
     const message = document.createElement("p");
     message.className = "placeholder";
@@ -56,7 +69,7 @@ function showGrade(grade) {
     content.append(message);
     return;
   }
-  content.innerHTML = `<div class="cards">${units.map(unit => `
+  content.innerHTML = `<div class="cards${units.length === 4 ? " cards--four" : ""}">${units.map(unit => `
     <article class="card">
       <img class="thumb" src="${unit.id}-cover.webp" alt="${unit.photo}" width="800" height="520" decoding="async">
       <div class="card-copy">
@@ -93,14 +106,16 @@ function setZoom(active) {
 function route() {
   const hash = location.hash;
   const lesson = /^#lesson\/([\w-]+)\/(\d+)$/.exec(hash);
-  const unit = lesson && units.find(item => item.id === lesson[1]);
+  const unit = lesson && lessonsById.get(lesson[1]);
   if(unit) {
     state = {unit,page:Math.max(1,Math.min(unit.count, Number(lesson[2])))};
+    byId("back").href = `#grade-${unit.grade}`;
     main.hidden = topBar.hidden = true;
     viewer.hidden = false;
     renderSlide();
     return;
   }
+  const previousGrade = state?.unit.grade;
   const wasTeaching = Boolean(state);
   state = null;
   if(wasTeaching && document.fullscreenElement === viewer) document.exitFullscreen().catch(()=>{});
@@ -109,7 +124,7 @@ function route() {
   main.hidden = topBar.hidden = false;
   const grade = /^#grade-([1-6])$/.exec(hash);
   if(grade) showGrade(Number(grade[1]));
-  else if(!content.hasChildNodes() || wasTeaching) showGrade(3);
+  else if(!content.hasChildNodes() || wasTeaching) showGrade(previousGrade ?? 3);
   if(grade) byId("library-title").scrollIntoView({block:"start"});
   if(hash === "#overview") byId("overview").scrollIntoView();
 }
@@ -138,11 +153,6 @@ document.addEventListener("keydown",e=>{
   if(!state || e.target === stage || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
   if(e.key==="ArrowLeft" || e.key==="PageUp"){e.preventDefault();move(-1);}
   if(e.key==="ArrowRight" || e.key==="PageDown" || (e.code==="Space" && !/BUTTON|A/.test(e.target.tagName))){e.preventDefault();move(1);}
-});
-document.querySelectorAll('a[href="#grade-3"]').forEach(link => {
-  link.addEventListener("click", () => {
-    if(location.hash === "#grade-3") byId("library-title").scrollIntoView({block:"start"});
-  });
 });
 addEventListener("hashchange",route);
 route();

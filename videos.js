@@ -49,21 +49,27 @@ const videos = [
   },
   {
     id: "oFj-LNOXG4w", topic: "fishing", thumbnail: "video-net.webp",
-    title: "中角灣的牽罟", source: "台視新聞", grade: "二年級",
-    unit: "中角灣與牽罟",
-    question: "看到中角灣收網的畫面時，找找大家站在哪裡，怎麼一起把網拉回岸上。"
+    title: "中角灣的牽罟", source: "台視新聞", grade: "二、五年級",
+    unit: "水尾的水往哪裡走？ · 第 6 頁", route: "#lesson/new-grade2-water/6",
+    question: "先看老照片，猜猜岸上的人在做什麼。選播中角灣岸上眾人拉繩收網的一段。二年級看腳和手：大家怎麼站、怎麼出力？五年級找分工：如果其中一邊先拉，網會怎麼動？"
+  },
+  {
+    id: "lqCiopEPPss", topic: "food", thumbnail: "new-grade2-rice-07.webp",
+    title: "從稻穀到白米，米廠裡發生什麼事？", source: "弘昌碾米工廠（臺南）", grade: "二年級",
+    unit: "一碗飯從哪裡來？ · 第 7 頁", route: "#lesson/new-grade2-rice/7", start: 373, clip: "6:13 稻穀脫殼",
+    question: "先問：脫掉穀殼，裡面就已經是白米了嗎？播放 6:13–6:37。6:25 暫停，請孩子指出哪一步得到糙米；繼續看到碾成白米，再回簡報排順序。"
   },
   {
     id: "WD2jUEfLAgw", topic: "food", thumbnail: "sweet-potato-cover.webp",
-    title: "金山地瓜從田裡到焢窯", source: "MIT台灣誌", grade: "三年級",
+    title: "金山地瓜從田裡到焢窯", source: "MIT台灣誌", grade: "一、三年級",
     unit: "金山地瓜", route: "#lesson/sweet-potato/1",
-    question: "選看金山地瓜段。農人從地底挖起的是哪一部分？怎麼把地瓜帶到餐桌上？"
+    question: "一年級選看挖地瓜的畫面：地瓜是從哪裡挖出來的？三年級接著看焢窯。農人從地底挖起的是哪一部分？怎麼把地瓜帶到餐桌上？"
   },
   {
     id: "8vOHB3bQRe4", topic: "food", thumbnail: "video-crane.webp",
-    title: "一隻白鶴與金山的農田", source: "台視新聞", grade: "三年級",
+    title: "一隻白鶴與金山的農田", source: "台視新聞", grade: "二、三年級",
     unit: "清泉里用水與茭白筍", route: "#lesson/qingquan/1",
-    question: "片中出現了哪些作物？這些田除了種東西，也給哪些動物一個停留的地方？"
+    question: "二年級在白鶴出現時暫停：牠的腳站在哪裡？三年級再找：片中出現了哪些作物？這些田除了種東西，也給哪些動物一個停留的地方？"
   },
   {
     id: "tJidSCHcaBA", topic: "food", thumbnail: "video-terrace.webp",
@@ -106,7 +112,7 @@ function makeCard(video) {
   if (video.route) {
     const lesson = document.createElement("a");
     lesson.className = "media-lesson";
-    lesson.href = "index.html?v=grade5" + video.route;
+    lesson.href = "index.html?v=grades1-2" + video.route;
     lesson.textContent = "開啟教材";
     lesson.setAttribute("aria-label", "開啟" + video.unit + "教材");
     card.querySelector(".media-actions").append(lesson);
@@ -133,3 +139,4 @@ for (const [topic, label] of Object.entries(categories)) {
   filters.append(button);
 }
 showCategory("all");
+

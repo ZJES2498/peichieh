@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fdfaf1"><meta name="description" content="中角國小教師上課入口。依年級找金山文史、地瓜食農、金山四季與中角宴教材。">
+<title>從中角出發｜中角國小教師上課入口</title>
+<link rel="stylesheet" href="zj/teacher.css"></head>
+<body>
+<div id="portal">
+<header><div class="wrap bar">
+<a class="brand" id="brand" href="#grade-6"><b aria-hidden="true">中<br>角</b><span>中角國小<small>教師上課入口</small></span></a>
+<nav aria-label="主要選單" class="nav">
+<a id="find" href="#grade-6"><i data-ico="grid"></i>年級課表</a>
+<a id="map" href="#overview"><i data-ico="map"></i>六年總表</a>
+<a id="movies" href="#media"><i data-ico="movie"></i>影音區</a>
+<a href="https://zjes2498.github.io/peichieh/book.pdf" target="_blank" rel="noopener"><i data-ico="book"></i>課本 ↗</a>
+</nav>
+<div class="tools">
+<button id="search" aria-label="搜尋課程、教材和影片"><i data-ico="search"></i><span>搜尋課程、影片</span><kbd>/</kbd></button>
+<a id="saved" href="#saved" title="我的收藏與最近上課"><i data-ico="star"></i><span>我的收藏</span><b id="nSaved" hidden></b></a>
+</div>
+</div></header>
+<div id="hero"><div class="wrap mast">
+<div class="scene"><img alt="" src="zj/media/banner.webp"></div>
+<div class="scrawl">
+<svg viewBox="0 0 200 100" fill="none" aria-hidden="true">
+<path d="M6 74c44 21 65-18 53-29-16-12-26 24 8 25 24 1 37-19 60-27" stroke="#bf8548" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 7"/>
+<g stroke="#845d35" stroke-width="1.8" stroke-linejoin="round"><path d="M121 32 186 9l-26 50-15-14-11 7 2-15z" fill="#fff5c5"/><path d="M121 32 186 9 136 37l-2 15 11-7 15 14 26-50-45 33" fill="#f6b363"/><path d="m134 52 7-10 45-33-26 50-19-17" fill="#ffd9a3"/></g></svg></div>
+<div class="heroText"><h1><img src="zj/media/title.webp" alt="從中角出發"></h1>
+<p>跟著奔浪和莉莎，<span>走讀金山的山海與田野</span></p></div>
+<img class="duo" src="zj/media/duo.webp" alt="奔浪和莉莎帶著地圖，在中角灣找路">
+<svg class="bird" aria-hidden="true" viewBox="0 0 180 85"><g stroke="#465f61" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 54q16-2 25 9 12-22 33-23M86 23q15-2 23 7 13-18 29-17M118 59q14-4 22 3 8-15 23-16"/></g></svg>
+<div class="growing" aria-hidden="true"><img src="zj/media/crop.webp" alt=""></div>
+</div></div>
+<main class="wrap" id="main"><div id="menu"></div><div id="content"></div></main>
+<footer class="wrap"><span>新北市金山區中角國小</span><span class="footnote">點小圖預覽，按星星收藏。投影時按 G 鍵選頁。</span><a href="https://zjes2498.github.io/peichieh/credits.html" target="_blank" rel="noopener">教材來源 ↗</a></footer>
+</div>
+<section hidden id="viewer" aria-label="上課投影">
+<div class="controls"><button id="back">← 回課表</button><div id="lessonname"></div><button id="fs"><i data-ico="full"></i>全螢幕</button></div>
+<div id="screen"><img id="slide" alt=""><div id="special" class="special" hidden><div class="txt"><strong>四下　第二節　找回中角的紀錄</strong><h2>這一批地瓜苗從哪裡來？</h2><p>拿出二年級留下的交班卡。<br>卡片上的日期、地點和照片，<br>能告訴我們哪一批苗的故事？</p><p>要查清楚這一季的苗從哪裡來，<br>還可以問誰？找哪一份紀錄？</p></div><img alt="雙寶在地瓜田觀察藤苗的插畫" src="zj/media/vine.webp"></div>
+<div id="miss" hidden>這一頁暫時無法載入。<button id="retry">重新讀取</button></div></div>
+<div class="controls sub"><button id="prev" aria-label="上一頁">← <span>上一頁</span></button><button id="sheet" aria-label="所有縮圖"><i data-ico="grid"></i>縮圖</button><select id="section" aria-label="跳到節次"></select><select id="page" aria-label="選擇頁數"></select><button id="next" aria-label="下一頁"><span>下一頁</span> →</button></div><div id="progress"></div>
+<dialog id="jump" aria-label="選擇投影片"></dialog></section>
+<dialog id="panel" aria-labelledby="pTitle"></dialog>
+<div role="status" id="feedback" hidden></div>
+<script src="zj/courses.js"></script>
+<script src="zj/teacher.js"></script>
+</body></html>

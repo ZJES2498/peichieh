@@ -15,19 +15,6 @@ expand:'<path d="M12 3H3v18h18v-9M10 14 21 3h-6m6 0v6"/>',
 magnify:'<circle cx="10" cy="10" r="6.5"/><path d="M7 10h6m-3-3v6m5 2 6 6"/>'
 };
 function ic(t){return `<svg class="ic i-${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ink[t]||''}</svg>`}
-const drawings={
-1:'<path fill="#efb982" d="M12 29h25l-4 14H16Z"/><path fill="#ce7849" d="M10 25h29v6H10z"/><path d="M23 26Q21 14 29 8" fill="none"/><path fill="#94c77b" d="M24 20Q7 22 6 7q17-1 18 13"/><path fill="#71ae89" d="M24 15Q25 1 41 3q-1 14-17 12"/><path d="m13 13 10 7m3-7 7-5" fill="none"/>',
-2:'<path fill="#90cdcc" d="M14 16h24l-2 18q-8 4-17 1Z"/><path d="M37 19q10-4 8 3-2 6-9 9M18 17Q24-2 34 10l1 5" fill="none" stroke-width="3"/><path fill="#8cbcc2" d="M16 23 6 15 4 19l13 14"/><path fill="#f3b168" d="m2 19 6-7 4 4-6 7Z"/><path d="m6 28-1 2m7 2-1 3m-2 4-2 3" stroke="#4e91bd" stroke-width="3"/><path d="m26 23 1 4m-3-2h6" stroke="white"/>',
-3:'<path fill="#f7dcad" d="M6 18h36v23H6z"/><path fill="#d97459" d="M3 20 7 8h34l4 12q-2 6-7 2-4 4-9 0-4 5-9 0-4 4-9 0-4 4-8-2Z"/><path d="M11 21 14 9h6l-1 12q-5 5-8 0m17 0L27 9h6l3 12q-3 4-8 0" fill="#fff2c8" stroke-width="1"/><path d="M11 28h10v13H11zm15 0h11v8H26Z" fill="#91bec5"/><path d="M31 28v7"/>',
-4:'<circle cx="33" cy="11" r="7" fill="#ffd483" stroke="#b87a39"/><path fill="#86b699" d="M3 39 21 7l18 32Z"/><path fill="#f8f5dc" d="m13.4 20.8 7.5-14 8 14-6-3-3 4-3-4z"/><path fill="#b3ca79" d="m19 39 14-20 12 20Z"/><path d="M5 42h38M6 32V20m-4 4 4-9 5 9Z" fill="#5f996d"/>',
-5:'<path fill="#fff6d9" d="M22 7 5 28h17z"/><path fill="#ec9660" d="M26 5v24h15zm-4-1-9 2 9 4Z"/><path d="M22 3v30"/><path d="M4 32h40l-6 8H10Z" fill="#e4ae6d"/><path d="M3 42q6-5 11.5 0 5-5 10 0 6-5 10 0 5-5 10 0" stroke="#368bab" fill="none" stroke-width="3"/>',
-6:'<path fill="#d88c5e" d="M4 34 9 17h29l6 17v8H4z"/><path d="M8 26h32M7 31h34m-35 5h36M12 20 10 42m10-22-1 22m8-22 1 22m7-22 2 22" stroke="#fed59a" stroke-width="1.6"/><path fill="#eeb874" d="M3 18h42v6H3z"/><path d="M11 17C10 0 37 0 37 17" stroke="#694932" fill="none" stroke-width="4"/><path fill="#ce6a72" d="M7 18q8-17 17-3 8-16 17 3z"/><path fill="#84b571" d="M23 18Q23 2 6 4q0 13 17 14M30 17q1-11 14-10-2 9-14 10"/><path d="m11 8 10 8m19-5-9 6" fill="none"/>',
-history:'<path fill="#8ebdc0" d="M2 11q11-5 22 2 11-7 22-2v29q-11-4-22 1-12-5-22-1Z"/><path fill="#fff3d3" d="M5 7q11-4 19 4 10-8 19-5v29q-10-4-19 3-8-6-19-3Z"/><path d="M24 11v27M9 14q5-2 11 1M9 20q4-2 11 1M9 26q4-2 9 0m11-2q4-2 10-1m-10 7q4-2 9-1" fill="none"/><path fill="#da7961" d="M30 8v13l4-4 3 3V6Z"/>',
-food:'<path fill="#bd5d62" d="M1 29q5 2 12-7 6-9 15-5 12 6-1 16Q11 43 1 29Z"/><path d="m9 31 3-1m6-6 2-2m-1 9 2-1" fill="none" stroke="#f5b578"/><path fill="#9fbd65" d="M25 17Q8 15 11 3q11-1 14 14"/><path fill="#85b460" d="M26 18Q24 2 43 5q-2 12-17 13"/><path fill="#c26961" d="M25 29q5-8 16-7l4 10q-1 8-18 10-10-1-2-13"/><ellipse fill="#ffbe50" cx="35" cy="29" rx="10.9" ry="7" transform="rotate(-22 35 29)"/><path d="m16 8 8 8m4-1 8-6"/>',
-end:'<path fill="#fff9df" d="M6 25Q7 12 21 16q9-5 13 1 7-1 8 8Z"/><path fill="#86ba84" d="M24 18q8-17 19-11-1 9-19 11"/><path fill="#d97959" d="M3 24h42q-1 16-20 16Q7 39 3 24Z"/><path d="M14 41h20M8 29q4 6 9 5" stroke="#f5c074" stroke-width="2.5"/><path d="M15 12Q10 9 15 3m7 8q-5-4 0-9" fill="none" stroke="#966b45"/>'
-};
-function draw(t){return `<svg class="picto" viewBox="0 0 48 48" fill="none" stroke="#604f3f" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${drawings[t]}</svg>`}
-
 const all=[...hist,...food], get=id=>all.find(u=>u.id===id),number=u=>u.n||u.count,gy=u=>u.n?+u.id[0]:u.grade;
 const name=g=>grade[g]+'年級', term=u=>u.n?grade[gy(u)]+(u.id[1]==='a'?'上':'下'):name(u.grade),type=u=>u.n?'food':duo.includes(u.id)?'end':'history';
 const label={history:'金山文史',food:'地瓜食農',end:'畢業專題'};
@@ -58,16 +45,19 @@ const focus={
 function art(u){let a=focus[u.id];return `<span class="crop${a?' focus':''}" ${a?`style="--wimg:${a[0]}%;--cx:${a[1]}%;--cy:${a[2]}%"`:''}><img src="${img(u)}" alt="" draggable="false"></span>`}
 function star(u){return `<button class="fav" data-star="${u.id}" aria-pressed="${marks.has(u.id)}" aria-label="收藏${u.title}">${ic('star')}</button>`}
 function play(u,page=1,custom=''){return `<a class="go" href="${lesson(u,page)}" aria-label="${custom||'開始上課'}，${u.title}">${ic('play')}${custom||'開始上課'}</a>`}
-function row(u,wide=false){
- let r=last(u),theme=u.n?term(u)+'　'+tasks[food.indexOf(u)]:tag[u.id]||u.theme;
- if(wide&&!u.n)theme=term(u)+' · '+theme;
- return `<article class="row ${type(u)}"><div class="cover"><button class="openpic" title="預覽完整封面和所有投影片" aria-label="預覽，${u.title}" data-view="${u.id}">${art(u)}<span class="loupe">${ic('magnify')}</span></button>${star(u)}</div>
- <div class="copy"><div class="hint"><b>${theme}</b><span>${u.n?u.stage+' · ':''}${number(u)} 頁</span></div><h3><a href="${lesson(u)}" title="從第 1 頁開始">${u.title}</a></h3><p>${u.task||actions[u.id]||u.summary}</p></div>
- <div class="act">${play(u,r||1,r?'續上第 '+r+' 頁':'')}<button class="pre" data-prep="${u.id}" aria-label="教師備課，${u.title}">${ic('note')}教師備課</button></div></article>`
+function rowTitle(u){
+ return u.title.match(/[^，]+，?/g).map(phrase=>'<span>'+text(phrase)+'</span>').join('')
 }
-function cat(k,title,tip,arr){return `<section id="${k}" class="cat ${k}"><div class="cathead"><h2>${draw(k)}${title}</h2><small>${tip}</small></div><div class="rows">${arr.map(u=>row(u)).join('')}</div></section>`}
-const finale=()=>cat('end','金山四季與中角宴','六年級畢業專題　｜　先選當季食材，再練習說菜',feasts);
-const gradeNav=()=>`<nav class="grades" aria-label="選擇年級">${grade.slice(1).map((t,i)=>`<a href="#grade-${i+1}" ${g===i+1?'class="active" aria-current="page"':''}>${draw(i+1)}${name(i+1)}</a>`).join('')}</nav>`;
+function row(u,wide=false){
+ let r=last(u),theme=u.n?term(u)+' · '+tasks[food.indexOf(u)]:tag[u.id]||u.theme;
+ if(wide&&!u.n)theme=term(u)+' · '+theme;
+ return `<article class="row ${type(u)}"><div class="cover"><button class="openpic" title="預覽完整封面和所有投影片" aria-label="預覽，${u.title}" data-view="${u.id}">${art(u)}<span class="loupe">${ic('magnify')}</span></button></div>
+ <div class="copy"><div class="hint"><b>${theme}</b><span>${u.n?u.stage+' · ':''}${number(u)} 頁</span></div><h3><a href="${lesson(u)}" title="從第 1 頁開始">${rowTitle(u)}</a></h3><p>${u.task||actions[u.id]||u.summary}</p></div>
+ <div class="act">${play(u,r||1,r?'續上第 '+r+' 頁':'')}<button class="pre" data-prep="${u.id}" aria-label="教師備課，${u.title}">教師備課</button>${star(u)}</div></article>`
+}
+function cat(k,title,tip,arr){return `<section id="${k}" class="cat ${k}"><div class="cathead"><h2>${title}</h2><small>${tip}</small></div><div class="rows">${arr.map(u=>row(u)).join('')}</div></section>`}
+const finale=()=>cat('end','金山四季與中角宴','六年級畢業專題',feasts);
+const gradeNav=()=>`<nav class="grades" aria-label="選擇年級">${grade.slice(1).map((t,i)=>`<a href="#grade-${i+1}" ${g===i+1?'class="active" aria-current="page"':''}>${name(i+1)}</a>`).join('')}</nav>`;
 function videoImage(v){let id=v.route.split('/')[1];return assets[v.thumbnail]|| img(get(id))}
 function extraVideos(){
  let list=vids.filter(v=>v.grade===name(g));if(g<4||!list.length)return '';
@@ -81,7 +71,7 @@ function library(){
 `
 }
 function overview(){
- let yrs=grade.slice(1).map((s,i)=>`<section class="yr"><a class="year" href="#grade-${i+1}">${draw(i+1)}${s}年級</a>
+ let yrs=grade.slice(1).map((s,i)=>`<section class="yr"><a class="year" href="#grade-${i+1}">${s}年級</a>
  <div class="locals">${local(i+1).map(u=>`<a href="${lesson(u)}">${tag[u.id]}</a>`).join('')}</div>${pair(i+1).map(u=>`<a class="unit" href="${lesson(u)}"><strong>${term(u)}　</strong>${u.title}<small>${u.task}</small></a>`).join('')}</section>`).join('');
  return `<div class="lead"><h2>六年課程總表</h2><span>點年級看備課，點課名直接上課。</span></div><div class="planbox"><div class="yr planhead"><span>年級</span><span>金山文史</span><span>地瓜食農・上學期</span><span>地瓜食農・下學期</span></div>${yrs}</div>${finale()}`
 }
@@ -95,7 +85,7 @@ function movies(){return `<div class="lead"><h2>中角影音區</h2><div class="
 function shelf(){
  let grid=arr=>`<div class="listgrid">${arr.map(id=>`<div class="pile">${row(get(id),true)}</div>`).join('')}</div>`;
  return `<div class="lead"><h2>我的收藏</h2><small>${permanent?'收藏和進度只儲存在這個瀏覽器。':'此瀏覽器僅保留本次開啟時的紀錄。'}</small></div>
- ${marks.size?grid([...marks]):`<div class="blank"><img src="${assets.walk}" alt=""><div><h3>把常用的課放在這裡</h3><p>點課程縮圖旁的星星，就能加入收藏。</p><a href="#grade-${g}">回${name(g)}課表 →</a></div></div>`}
+ ${marks.size?grid([...marks]):`<div class="blank"><img src="${assets.walk}" alt=""><div><h3>把常用的課放在這裡</h3><p>點「教師備課」旁的星星，就能加入收藏。</p><a href="#grade-${g}">回${name(g)}課表 →</a></div></div>`}
  ${recent.length?`<div class="lead"><h2>最近上課</h2><button id="clearRecent">清除最近清單</button></div>${grid(recent)}`:''}`
 }
 function dialogHead(title,close='panel'){return `<div class="dialoghead"><h2 ${close==='panel'?'id="pTitle"':''}>${title}</h2><button aria-label="關閉" data-dismiss="${close}">${ic('close')}</button></div>`}
